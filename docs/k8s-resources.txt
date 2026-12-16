@@ -1,0 +1,9 @@
+NAME                TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)     AGE
+service/lab-api     ClusterIP   10.43.61.206   <none>        8081/TCP    18m
+service/lab-mongo   ClusterIP   10.43.145.92   <none>        27017/TCP   18m
+
+NAME                      READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/lab-api   2/2     2            2           18m
+
+NAME                         READY   AGE
+statefulset.apps/lab-mongo   1/1     18m

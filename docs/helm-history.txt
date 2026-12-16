@@ -1,0 +1,5 @@
+REVISION	UPDATED                 	STATUS    	CHART              	APP VERSION	DESCRIPTION     
+1       	Wed Dec 16 16:00:09 2026	superseded	5g-status-api-0.1.0	latest     	Install complete
+2       	Wed Dec 16 16:15:17 2026	superseded	5g-status-api-0.1.0	latest     	Upgrade complete
+3       	Wed Dec 16 16:17:02 2026	superseded	5g-status-api-0.1.0	latest     	Upgrade complete
+4       	Wed Dec 16 16:17:18 2026	deployed  	5g-status-api-0.1.0	latest     	Rollback to 2   

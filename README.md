@@ -54,6 +54,29 @@ Configuration through environment variables: `MONGO_URI` (default `mongodb://loc
 - Request logging, request body size limit, timeouts, graceful shutdown on SIGTERM
 - Multi-stage Docker build into a distroless, non-root image
 
+## Kubernetes (k3s + Helm)
+
+The Helm chart in [`deploy/helm/5g-status-api`](deploy/helm/5g-status-api) deploys the API with its own MongoDB:
+
+- API `Deployment` with 2 replicas, rolling updates (`maxUnavailable: 0`), a readiness probe on `/health` (a pod only gets traffic once MongoDB is reachable), a liveness probe, resource limits and a non-root, read-only container
+- MongoDB 4.4 `StatefulSet` with a persistent volume, `ConfigMap` for settings, `Service`s for discovery
+
+```bash
+helm install lab deploy/helm/5g-status-api
+kubectl port-forward svc/lab-api 8082:8081
+curl -s localhost:8082/health
+```
+
+Tested on a single-node k3s cluster: self-healing (a deleted pod is replaced within seconds), scaling from 2 to 3 replicas with `helm upgrade`, and `helm rollback` ([history](docs/helm-history.txt), [resources](docs/k8s-resources.txt)).
+
+**Troubleshooting note.** The first rollout got stuck in `ImagePullBackOff`. `kubectl get events` showed a DNS failure (`lookup ghcr.io: no such host`) in k3s's containerd, while the host resolved the name fine. I worked around it by building the image locally and importing it into containerd:
+
+```bash
+docker build -t 5g-status-api:local .
+docker save 5g-status-api:local | sudo k3s ctr images import -
+helm upgrade lab deploy/helm/5g-status-api --set api.image=docker.io/library/5g-status-api --set api.tag=local --set api.pullPolicy=Never
+```
+
 ## CI/CD
 
 GitHub Actions on every push: `gofmt` check, `go vet`, `go test -race`, then build the Docker image and push it to GitHub Container Registry (`ghcr.io/adarshmanoj29-coder/5g-status-api`).
@@ -61,4 +84,3 @@ GitHub Actions on every push: `gofmt` check, `go vet`, `go test -race`, then bui
 ## Next
 
 - Prometheus `/metrics` endpoint
-- Helm chart for k3s

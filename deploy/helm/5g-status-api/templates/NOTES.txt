@@ -1,0 +1,5 @@
+5g-status-api is deploying ({{ .Values.api.replicas }} API replicas + MongoDB).
+
+Watch it:     kubectl get pods -w
+Reach it:     kubectl port-forward svc/{{ include "api.name" . }} 8082:{{ .Values.api.port }}
+Then:         curl -s localhost:8082/health

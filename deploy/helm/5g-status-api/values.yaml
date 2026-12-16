@@ -1,0 +1,17 @@
+api:
+  image: ghcr.io/adarshmanoj29-coder/5g-status-api
+  tag: latest
+  pullPolicy: IfNotPresent
+  replicas: 2
+  port: 8081
+  resources:
+    requests: {cpu: 20m, memory: 16Mi}
+    limits: {cpu: 200m, memory: 64Mi}
+
+mongo:
+  image: mongo:4.4          # 4.4 because the lab laptop's CPU has no AVX
+  database: open5gs
+  storage: 1Gi
+  resources:
+    requests: {cpu: 50m, memory: 128Mi}
+    limits: {cpu: 500m, memory: 384Mi}

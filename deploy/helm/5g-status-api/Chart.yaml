@@ -1,0 +1,6 @@
+apiVersion: v2
+name: 5g-status-api
+description: Go REST API for the Open5GS subscriber database, with its own MongoDB
+type: application
+version: 0.1.0
+appVersion: "latest"

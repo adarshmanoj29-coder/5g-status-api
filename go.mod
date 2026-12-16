@@ -1,4 +1,4 @@
-module github.com/YOUR_GITHUB_USERNAME/5g-status-api
+module github.com/adarshmanoj29-coder/5g-status-api
 
 go 1.27.5
 

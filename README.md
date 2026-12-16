@@ -32,7 +32,7 @@ Input is validated (IMSI 15 digits, K and OPc 32 hex characters, unknown JSON fi
 
 Adding IMSI 999700000000002 through `POST /subscribers`, then registering a UERANSIM UE with that SIM. Registration, authentication and the PDU session succeed, and the UE gets IP 10.45.0.5.
 
-![UE attach](docs/ue2-attach.png)
+![UE attach](docs/ue2-attach.webp)
 
 ## Run
 

@@ -28,6 +28,12 @@ curl -s -X POST localhost:8081/subscribers \
 
 Input is validated (IMSI 15 digits, K and OPc 32 hex characters, unknown JSON fields rejected). Duplicate IMSIs return `409 Conflict`.
 
+## Proof: SIM provisioned by the API attaches to the 5G network
+
+Adding IMSI 999700000000002 through `POST /subscribers`, then registering a UERANSIM UE with that SIM. Registration, authentication and the PDU session succeed, and the UE gets IP 10.45.0.5.
+
+![UE attach](docs/ue2-attach.png)
+
 ## Run
 
 ```bash
